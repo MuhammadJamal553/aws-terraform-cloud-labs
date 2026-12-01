@@ -36,4 +36,4 @@ AWS + Terraform Practice Marathon
 ███████████████████████████ 27 Architecture Challenges Completed (Active)
 ```
 
-**Author:** Muhammad Jamal Khan (BS Computer Science | Cloud / DevOps / Cybersecurity Learner | GitHub: `MuhammadJamal553`)
+**Author:** Muhammad Jamal Khan (BS Computer Science | Cloud / DevOps / Cybersecurity Learner / Agentic AI / Power BI / Odoo | GitHub: `MuhammadJamal553`)
