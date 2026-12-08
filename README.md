@@ -1,18 +1,19 @@
+
 # ☁️ AWS + Terraform Cloud Engineering Marathon
+### 29 Days of Hands-On AWS Infrastructure Engineering & Infrastructure as Code
 
-### 28 Days of Hands-On AWS Infrastructure Engineering & Infrastructure as Code
-
-[![AWS](https://img.shields.io/badge/AWS-Cloud%20Computing-orange?logo=amazonaws)](https://aws.amazon.com/)
-[![Terraform](https://img.shields.io/badge/Terraform-Infrastructure%20as%20Code-7B42BC?logo=terraform)](https://developer.hashicorp.com/terraform)
-[![LocalStack](https://img.shields.io/badge/LocalStack-Local%20AWS%20Emulation-00A86B)](https://www.localstack.cloud/)
-[![Days](https://img.shields.io/badge/Completed%20Labs-28-success)](https://github.com/MuhammadJamal553/aws-terraform-cloud-labs)
-[![License](https://img.shields.io/badge/Status-Active-blue)](https://github.com/MuhammadJamal553/aws-terraform-cloud-labs)
+![AWS](https://img.shields.io/badge/AWS-Cloud%20Computing-orange?logo=amazonaws)
+![Terraform](https://img.shields.io/badge/Terraform-Infrastructure%20as%20Code-7B42BC?logo=terraform)
+![LocalStack](https://img.shields.io/badge/LocalStack-Local%20AWS%20Emulation-00A86B)
+![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker)
+![Labs](https://img.shields.io/badge/Completed%20Labs-29-success)
+![Status](https://img.shields.io/badge/Status-Active-blue)
 
 A hands-on cloud engineering journey focused on designing, deploying, automating, testing, and managing AWS infrastructure using **Terraform (HCL)**.
 
-This repository documents 28 progressive daily cloud architecture challenges, covering AWS networking, storage, compute, serverless, databases, security, messaging, event-driven architectures, and real-time data streaming.
+This repository documents 29 progressive daily cloud architecture challenges, covering AWS networking, storage, compute, serverless, databases, security, messaging, event-driven architectures, real-time data streaming, and managed data delivery.
 
-Each daily lab contains its own implementation and documentation, creating a structured record of practical cloud engineering experience.
+Each daily lab contains its own infrastructure implementation and documentation, creating a structured record of practical cloud engineering experience.
 
 The core development approach follows:
 
@@ -25,7 +26,7 @@ The core development approach follows:
 | Category | Details |
 |---|---|
 | Project | AWS + Terraform Cloud Engineering Marathon |
-| Duration | 28 Daily Labs |
+| Duration | 29 Daily Labs |
 | Cloud Platform | Amazon Web Services |
 | Infrastructure as Code | Terraform / HCL |
 | Local AWS Emulation | LocalStack |
@@ -44,12 +45,15 @@ The core development approach follows:
 - Understand resource dependencies and Terraform state management.
 - Reduce unnecessary AWS costs through controlled resource lifecycle management.
 - Practice local AWS service emulation using Docker and LocalStack.
+- Understand real-time data streaming and managed data delivery.
+- Develop practical troubleshooting and infrastructure debugging skills.
+- Build a portfolio demonstrating hands-on cloud engineering experience.
 
 ---
 
-# 🚀 28-Day AWS Architecture Journey
+# 🚀 29-Day AWS Architecture Journey
 
-The marathon is organized into seven technical phases, progressing from foundational AWS services to advanced cloud architecture and automation.
+The marathon is organized into eight technical phases, progressing from foundational AWS services to advanced cloud architecture, event-driven automation, and data engineering.
 
 ## Phase 1 — Storage, Content Delivery & Serverless Foundations
 
@@ -95,6 +99,7 @@ The marathon is organized into seven technical phases, progressing from foundati
 - Secure configuration and secrets management.
 - Encryption using AWS KMS.
 - Cross-account access and IAM role assumption.
+- Reusable Terraform configuration.
 
 ---
 
@@ -117,6 +122,7 @@ The marathon is organized into seven technical phases, progressing from foundati
 - Multi-region architecture concepts.
 - Web application firewall configurations.
 - Edge security and traffic protection.
+- Database and application infrastructure integration.
 
 ---
 
@@ -139,6 +145,7 @@ The marathon is organized into seven technical phases, progressing from foundati
 - Managed container orchestration.
 - Asynchronous messaging.
 - Dead-letter queues and message filtering.
+- Event-based message distribution.
 
 ---
 
@@ -161,6 +168,7 @@ The marathon is organized into seven technical phases, progressing from foundati
 - Transit Gateway architecture.
 - Private connectivity to AWS services.
 - Internal DNS resolution.
+- Private network architecture.
 
 ---
 
@@ -185,6 +193,7 @@ The marathon is organized into seven technical phases, progressing from foundati
 - API-to-message-queue integration.
 - Request transformation using VTL.
 - Real-time data streaming.
+- Event-driven data processing.
 
 ### LocalStack Integration
 
@@ -196,6 +205,7 @@ This approach supports:
 - Reduced dependency on paid AWS resources.
 - Repeatable development and testing.
 - Terraform-based resource provisioning against local AWS-compatible endpoints.
+- Testing AWS service integrations in a controlled environment.
 
 ---
 
@@ -219,6 +229,104 @@ Day 28 extends the event-driven architecture journey by introducing scheduled ex
 
 ---
 
+## Phase 8 — Managed Data Delivery & Data Lake Architecture
+
+**Day 29**
+
+| Day | Project | AWS Services / Concepts | Documentation |
+|---|---|---|---|
+| 29 | Kinesis Data Firehose | Amazon Kinesis Data Firehose, S3, IAM, Extended S3 Destination | [Day 29](./Day29-KinesisDataFirehose/) |
+
+### Day 29 — Kinesis Data Firehose to Amazon S3
+
+This lab introduces managed streaming data delivery using Amazon Kinesis Data Firehose and Terraform.
+
+The infrastructure provisions an S3 data lake destination and configures Firehose to deliver streaming data into S3 using an IAM execution role.
+
+**Key Infrastructure Components:**
+
+- Amazon S3 data lake destination bucket.
+- IAM role trusted by `firehose.amazonaws.com`.
+- IAM inline policy granting required S3 permissions.
+- Amazon Kinesis Data Firehose delivery stream.
+- Extended S3 destination configuration.
+- Date-based S3 object prefixes.
+- Dedicated error-output prefix.
+- Configurable delivery buffering.
+- Terraform outputs for the Firehose stream name and destination bucket.
+
+**Data Organization:**
+
+The delivery stream uses a date-based S3 prefix:
+
+```text
+clickstream/
+└── year=YYYY/
+    └── month=MM/
+        └── day=DD/
+```
+
+Failed delivery records use a separate error prefix:
+
+```text
+errors/
+└── <firehose-error-output-type>/
+```
+
+**Terraform Configuration Highlights:**
+
+- AWS provider configuration.
+- LocalStack-compatible Firehose, IAM and S3 endpoints.
+- IAM trust relationship and S3 access policy.
+- Terraform resource dependencies.
+- Extended S3 delivery configuration.
+- Buffering size of 1 MB.
+- Buffering interval of 60 seconds.
+- Terraform output values.
+
+**Learning Focus:**
+
+- Understanding managed data delivery.
+- Difference between Kinesis Data Streams and Kinesis Data Firehose.
+- Configuring Firehose delivery destinations.
+- IAM service roles and permissions.
+- S3 data lake architecture.
+- Time-based data partitioning.
+- Error-output handling.
+- Terraform integration with LocalStack.
+- Infrastructure provisioning and resource dependencies.
+
+**Architecture Overview:**
+
+```text
+        Streaming Data
+              |
+              v
+    Kinesis Data Firehose
+              |
+              | Extended S3 Destination
+              |
+              v
+       IAM Execution Role
+              |
+              v
+       Amazon S3 Bucket
+              |
+       +------+------+
+       |             |
+       v             v
+  Clickstream      Errors
+  Data Prefix    Error Prefix
+       |
+       v
+  Year / Month / Day
+  Data Organization
+```
+
+Day 29 extends the previous streaming architecture by introducing managed delivery and persistent S3 storage.
+
+---
+
 # 🛠️ Technologies & Tools
 
 ## Infrastructure as Code
@@ -229,6 +337,9 @@ Day 28 extends the event-driven architecture journey by introducing scheduled ex
 - Resource Dependencies
 - Terraform State Management
 - Infrastructure Provisioning and Destruction
+- Terraform Outputs
+- AWS Provider Configuration
+- LocalStack Endpoint Configuration
 
 ## AWS Services
 
@@ -249,7 +360,8 @@ Day 28 extends the event-driven architecture journey by introducing scheduled ex
 | Containers | Amazon ECS, AWS Fargate |
 | Orchestration | AWS Step Functions |
 | Event-Driven Architecture | Amazon EventBridge |
-| Streaming | DynamoDB Streams, Amazon Kinesis |
+| Streaming | DynamoDB Streams, Amazon Kinesis Data Streams |
+| Data Delivery | Amazon Kinesis Data Firehose |
 
 ## Local Development & Automation
 
@@ -276,10 +388,14 @@ Key areas include:
 - VPC isolation and private endpoints.
 - Web application firewall protection.
 - S3 Object Lock and compliance concepts.
+- Secure IAM service roles for AWS integrations.
+- Restricting S3 access to required resources.
 - Terraform resource lifecycle management.
 - Controlled infrastructure cleanup using `terraform destroy`.
 
 **Important:** Terraform destruction is part of the lab lifecycle to avoid leaving unnecessary resources running and accumulating AWS costs.
+
+LocalStack is also used to experiment with supported AWS services locally, reducing unnecessary dependency on paid AWS resources.
 
 ---
 
@@ -298,6 +414,7 @@ aws-terraform-cloud-labs/
 ├── Day8-CloudWatchAlarms/
 ├── Day9-SecretsManagement/
 ├── Day10-IAMCrossAccount/
+│
 ├── Day11-RDSPostgres/
 ├── Day12-ElasticCacheRedis/
 ├── Day13-GlobalRoute53/
@@ -308,4 +425,160 @@ aws-terraform-cloud-labs/
 ├── Day18-SNSMessageFiltering/
 ├── Day19-S3ReplicationCompliance/
 ├── Day20-TransitGatewayPeering/
-├── Day21-VPCEnd
+│
+├── Day21-VPCEndpointsPrivateLink/
+├── Day22-Route53PrivateDNS/
+├── Day23-StepFunctions/
+├── Day24-EventBridgeRouting/
+├── Day25-DynamoDBStreams/
+├── Day26-APIGatewaySQSProxy/
+├── Day27-KinesisDataStreams/
+├── Day28-EventBridgeScheduler/
+├── Day29-KinesisDataFirehose/
+│
+├── .gitignore
+└── README.md
+```
+
+---
+
+# ⚙️ Getting Started
+
+## Prerequisites
+
+Install the following tools before working with the labs:
+
+| Tool | Purpose |
+|---|---|
+| Git | Version control |
+| Terraform | Infrastructure provisioning |
+| Docker | Container management |
+| LocalStack | Local AWS service emulation |
+| AWS CLI | AWS command-line interaction |
+| Code Editor | Terraform development |
+
+## Clone the Repository
+
+```bash
+git clone https://github.com/MuhammadJamal553/aws-terraform-cloud-labs.git
+
+cd aws-terraform-cloud-labs
+```
+
+## Navigate to a Lab
+
+For example, Day 29:
+
+```bash
+cd Day29-KinesisDataFirehose
+```
+
+## Initialize Terraform
+
+```bash
+terraform init
+```
+
+## Validate Configuration
+
+```bash
+terraform validate
+```
+
+## Review Infrastructure Changes
+
+```bash
+terraform plan
+```
+
+## Deploy Infrastructure
+
+```bash
+terraform apply
+```
+
+Review the planned changes before confirming deployment.
+
+## Destroy Infrastructure
+
+```bash
+terraform destroy
+```
+
+**Note:** Commands and required configuration may differ between individual labs. Follow the README and implementation instructions inside each daily project.
+
+---
+
+# 📈 Learning Progress
+
+| Phase | Focus | Days |
+|---|---|---|
+| Phase 1 | Storage, CDN & Serverless | 1–6 |
+| Phase 2 | Terraform, Monitoring & IAM | 7–10 |
+| Phase 3 | Databases, DNS & Security | 11–14 |
+| Phase 4 | Compute, Containers & Messaging | 15–18 |
+| Phase 5 | Compliance & Advanced Networking | 19–22 |
+| Phase 6 | Event-Driven Architecture & Streaming | 23–27 |
+| Phase 7 | Scheduled Automation | 28 |
+| Phase 8 | Managed Data Delivery & Data Lakes | 29 |
+
+**Total documented daily labs: 29**
+
+The repository is an ongoing practical learning project. New labs will continue expanding the coverage of AWS architecture, Terraform automation, DevOps practices, and cloud engineering.
+
+---
+
+# 🎓 Key Skills Developed
+
+Through these projects, the journey covers practical experience in:
+
+- Infrastructure as Code using Terraform.
+- AWS resource provisioning and management.
+- Cloud networking and architecture.
+- Serverless application infrastructure.
+- IAM security and access management.
+- Cloud monitoring and alerting.
+- Container orchestration.
+- Asynchronous messaging systems.
+- Event-driven architectures.
+- Database infrastructure and caching.
+- Real-time data streaming.
+- Managed streaming data delivery.
+- S3-based data lake architecture.
+- Local AWS emulation using Docker and LocalStack.
+- Infrastructure troubleshooting and lifecycle management.
+- Git and GitHub version control.
+
+---
+
+# 🎯 Project Direction
+
+The goal of this marathon is to develop practical cloud engineering capabilities by building real infrastructure rather than relying exclusively on theoretical learning.
+
+The project emphasizes:
+
+1. Understanding AWS architecture and service integration.
+2. Writing infrastructure configurations using Terraform.
+3. Applying security and least-privilege principles.
+4. Testing and troubleshooting infrastructure.
+5. Understanding cloud automation and resource lifecycle.
+6. Developing increasingly advanced cloud architectures.
+7. Building demonstrable projects for a professional cloud engineering portfolio.
+
+Future labs will continue exploring advanced AWS services, Terraform practices, automation, observability, and DevOps engineering.
+
+---
+
+# 👨‍💻 Author
+
+**Muhammad Jamal**
+
+GitHub: [@MuhammadJamal553](https://github.com/MuhammadJamal553)
+
+Project Repository: [AWS + Terraform Cloud Engineering Marathon](https://github.com/MuhammadJamal553/aws-terraform-cloud-labs)
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
+
+**Build. Automate. Deploy. Learn. Repeat.**
